@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SunuShop : la marketplace sénégalaise pour la mode, l’électronique et les accessoires premium. Paiement sécurisé, livraison express et service client professionnel.">
+    <title>SunuShop — Marketplace premium Sénégal</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">
+            <img src="image/ChatGPT Image 14 mai 2026, 06 h 08 min 28 s.png" alt="Logo SunuShop" class="logo-img">
+            <span><span class="gold-text">Sunu</span>Shop</span>
+        </div>
+        <nav>
+            <button class="nav-btn active" id="btn-accueil"><i class="fas fa-home"></i> Accueil</button>
+            <button class="nav-btn" id="btn-vendeur"><i class="fas fa-store"></i> Vendre</button>
+            <button class="nav-btn" id="btn-contact"><i class="fas fa-envelope"></i> Contact</button>
+        </nav>
+        <div class="header-actions">
+            <button class="theme-btn" id="theme-toggle"><i class="fas fa-moon"></i></button>
+            <div class="cart-icon" id="btn-panier">
+                <i class="fas fa-shopping-cart"></i>
+                <span id="cart-count">0</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero-section">
+            <div class="hero-copy">
+                <span class="eyebrow">Marketplace de confiance</span>
+                <h1>La marketplace sénégalaise des produits premium</h1>
+                <p>SunuShop propose une sélection haut de gamme de mode, accessoires et électronique. Paiement sécurisé, livraison express et service client professionnel pour une expérience d’achat fluide.</p>
+                <div class="hero-actions">
+                    <button class="gold-btn" onclick="btnAccueil.click()">Découvrir la collection</button>
+                    <button class="ghost-btn" onclick="btnVendeur.click()">Devenir vendeur</button>
+                </div>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-card">
+                    <span>+250</span>
+                    <p>Produits</p>
+                </div>
+                <div class="stat-card">
+                    <span>+120</span>
+                    <p>Vendeurs</p>
+                </div>
+                <div class="stat-card">
+                    <span>4.9/5</span>
+                    <p>Avis clients</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="section-accueil" class="page-section">
+            <div class="section-header">
+                <h2>Collection chaussure & accessoires</h2>
+                <p class="subtitle">Sélection mode, confort et performance</p>
+            </div>
+            <div class="products-grid" id="products-container"></div>
+        </section>
+
+        <section class="feature-section">
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h3>Produits authentiques</h3>
+                    <p>Chaque article est vérifié pour offrir un rapport qualité/prix optimal, avec une attention particulière aux finitions et au confort.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Vente simple</h3>
+                    <p>Ajoutez vos articles facilement depuis l’espace vendeur et atteignez une clientèle professionnelle en quelques clics.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Soutien local</h3>
+                    <p>Nous mettons en avant les commerçants locaux et les créateurs, pour une expérience d’achat responsable et durable.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="section-vendeur" class="page-section hidden">
+            <div class="section-header">
+                <h2>Espace Vendeur</h2>
+                <p class="subtitle">Inscrivez-vous pour mettre vos produits en ligne et vendre facilement.</p>
+            </div>
+            <div class="seller-content">
+                <div class="seller-box">
+                    <h3>Compte vendeur</h3>
+                    <p>Créez votre espace vendeur pour publier vos produits et recevoir des commandes.</p>
+                    <div id="seller-status" class="seller-status">
+                        <span>Aucun vendeur connecté. Inscrivez-vous ou connectez-vous.</span>
+                    </div>
+
+                    <form id="form-register" class="form-seller">
+                        <div class="form-group">
+                            <label for="seller-name">Nom complet :</label>
+                            <input type="text" id="seller-name" required placeholder="Ex: Aminata Ndiaye">
+                        </div>
+                        <div class="form-group">
+                            <label for="seller-shop">Nom de la boutique :</label>
+                            <input type="text" id="seller-shop" required placeholder="Ex: Ami Créations">
+                        </div>
+                        <div class="form-group">
+                            <label for="seller-email">Email :</label>
+                            <input type="email" id="seller-email" required placeholder="Ex: vendeur@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="seller-password">Mot de passe :</label>
+                            <input type="password" id="seller-password" required placeholder="••••••••">
+                        </div>
+                        <button type="submit" class="gold-btn">S'inscrire</button>
+                    </form>
+
+                    <div class="seller-login">
+                        <h4>Déjà inscrit ?</h4>
+                        <form id="form-login" class="form-seller">
+                            <div class="form-group">
+                                <label for="login-email">Email :</label>
+                                <input type="email" id="login-email" required placeholder="Ex: vendeur@example.com">
+                            </div>
+                            <div class="form-group">
+                                <label for="login-password">Mot de passe :</label>
+                                <input type="password" id="login-password" required placeholder="••••••••">
+                            </div>
+                            <button type="submit" class="ghost-btn">Se connecter</button>
+                        </form>
+                    </div>
+
+                    <button id="seller-logout" class="ghost-btn hidden">Se déconnecter</button>
+                </div>
+
+                <div class="form-container">
+                    <h3>Ajouter un Produit</h3>
+                    <form id="form-produit">
+                        <div class="form-group">
+                            <label for="prod-nom">Nom du produit :</label>
+                            <input type="text" id="prod-nom" required placeholder="Ex: Chaussures de sport">
+                        </div>
+                        <div class="form-group">
+                            <label for="prod-prix">Prix (FCFA) :</label>
+                            <input type="number" id="prod-prix" required placeholder="Ex: 25000">
+                        </div>
+                        <div class="form-group">
+                            <label for="prod-vendeur-display">Vendeur connecté :</label>
+                            <input type="text" id="prod-vendeur-display" readonly placeholder="Connectez-vous pour publier" class="disabled-input">
+                            <input type="hidden" id="prod-vendeur" value="">
+                        </div>
+                        <div class="form-group">
+                            <label for="prod-image">URL de l'image du produit :</label>
+                            <input type="url" id="prod-image" placeholder="Ex: https://images.unsplash.com/photo-...">
+                            <small>Laissez vide pour utiliser une image par défaut.</small>
+                        </div>
+                        <button type="submit" class="gold-btn">Publier l'article</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <section id="section-contact" class="page-section hidden">
+            <div class="section-header">
+                <h2>Contact</h2>
+                <p class="subtitle">Une question ? Nous sommes là pour vous aider.</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <h3>Support client</h3>
+                    <p>Email: contact@sunushop.com</p>
+                    <p>Téléphone: +221 77 123 45 67</p>
+                </div>
+                <div class="contact-card">
+                    <h3>Adresse</h3>
+                    <p>Dakar, Sénégal</p>
+                    <p>Ouvert du lundi au samedi, 9h à 18h.</p>
+                </div>
+                <div class="contact-card">
+                    <h3>Réseaux sociaux</h3>
+                    <p>Instagram: @sunushop</p>
+                    <p>Facebook: SunuShop</p>
+                </div>
+            </div>
+            <div class="contact-form-wrapper">
+                <h3>Envoyez-nous un message</h3>
+                <form id="contact-form" class="contact-form">
+                    <div class="form-group">
+                        <label for="contact-name">Nom complet :</label>
+                        <input type="text" id="contact-name" placeholder="Ex: Adama Ndiaye" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-email">Adresse email :</label>
+                        <input type="email" id="contact-email" placeholder="Ex: contact@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-message">Message :</label>
+                        <textarea id="contact-message" placeholder="Votre demande" required></textarea>
+                    </div>
+                    <button type="submit" class="gold-btn">Envoyer</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer" id="section-footer">
+        <div>
+            <h4>SunuShop</h4>
+            <p>Marketplace professionnelle qui propulse vos ventes.</p>
+            <small>© 2026 SunuShop. Tous droits réservés.</small>
+        </div>
+        <div class="footer-links">
+            <a href="#section-accueil">Produits</a>
+            <a href="#section-vendeur">Vendre</a>
+            <a href="#section-contact">Contact</a>
+        </div>
+    </footer>
+
+    <div id="cart-sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <h3>Mon Panier</h3>
+            <button id="close-cart" class="close-btn">&times;</button>
+        </div>
+        <div class="sidebar-content" id="cart-items">
+            </div>
+        <div class="sidebar-footer">
+            <div class="total-container">
+                <span>Total:</span>
+                <span id="cart-total">0 FCFA</span>
+            </div>
+            <button class="gold-btn btn-block" id="checkout-btn">Passer la commande</button>
+        </div>
+    </div>
+    
+    <div id="overlay" class="overlay"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
